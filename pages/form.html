@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Форма обратной связи</title>
+</head>
+<body>
+    <h1 id="title">Форма обратной связи</h1>
+    <form id="feedback">
+        <label>Имя <input id="name" type="text"></label><br>
+        <label>Email <input id="email" type="text"></label><br>
+        <label>Сообщение <textarea id="message"></textarea></label><br>
+        <button id="submit" type="button" onclick="send()">Отправить</button>
+    </form>
+    <div id="result"></div>
+    <script>
+        function send() {
+            var name = document.getElementById('name').value.trim();
+            var email = document.getElementById('email').value.trim();
+            var result = document.getElementById('result');
+            if (!name) { result.innerText = 'Ошибка: заполните имя'; return; }
+            if (email.indexOf('@') < 0) { result.innerText = 'Ошибка: неверный email'; return; }
+            result.innerText = 'Спасибо, ' + name + '! Ответ отправлен';
+        }
+    </script>
+</body>
+</html>
